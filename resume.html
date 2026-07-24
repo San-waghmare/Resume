@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Front End Developer Resume | Sanket Waghmare</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --bg-2: #0e1b2d;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.12);
+      --text: #f5f7fb;
+      --muted: #aeb9ca;
+      --accent: #4dd0ff;
+      --accent-2: #8b5cf6;
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+    }
+
+    body.light {
+      --bg: #f4f7ff;
+      --bg-2: #e8f0ff;
+      --card: rgba(255, 255, 255, 0.9);
+      --card-strong: rgba(255, 255, 255, 0.97);
+      --text: #13233e;
+      --muted: #51607c;
+      --accent: #0566ff;
+      --accent-2: #7c3aed;
+      --border: rgba(20, 33, 61, 0.12);
+      --shadow: 0 20px 45px rgba(10, 24, 61, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: radial-gradient(circle at top left, var(--accent-2), transparent 25%), linear-gradient(135deg, var(--bg), #040812);
+      color: var(--text);
+      transition: background 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .container {
+      max-width: 1150px;
+      margin: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(18px);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    header {
+      padding: 32px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.08), rgba(255,255,255,0.03));
+      position: relative;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .topbar nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .topbar nav a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .topbar nav a:hover {
+      background: rgba(255,255,255,0.1);
+      transform: translateY(-2px);
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255,255,255,0.1);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .hero-intro {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .profile-wrap {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .profile-wrap:hover {
+      transform: translateY(-4px) scale(1.03);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.28);
+    }
+
+    .profile-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin: 0 0 10px;
+      line-height: 1.2;
+    }
+
+    .hero .typed {
+      color: var(--accent);
+      min-height: 1.6em;
+    }
+
+    .hero p {
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .mini-card {
+      padding: 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.14);
+    }
+
+    .mini-card .clock {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    section {
+      padding: 28px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading h2 {
+      font-size: 1.25rem;
+      margin: 0;
+      color: var(--accent);
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.24em;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .grid { display: grid; gap: 16px; }
+    .two-col { grid-template-columns: 1fr 1fr; }
+    .three-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card,
+    .project-card,
+    .timeline-card,
+    .social-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover,
+    .project-card:hover,
+    .timeline-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: rgba(77, 208, 255, 0.4);
+    }
+
+    .muted { color: var(--muted); }
+    .highlight { color: var(--accent); }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .social-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      color: var(--text);
+      min-height: 110px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .social-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(77,208,255,0.18), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .social-card:hover::before {
+      opacity: 1;
+    }
+
+    .social-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+
+    .social-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: white;
+      font-size: 1.3rem;
+    }
+
+    .social-card.linkedin .social-icon {
+      background: linear-gradient(135deg, #0a66c2, #004182);
+    }
+
+    .social-card.github .social-icon {
+      background: linear-gradient(135deg, #111827, #5b21b6);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+      position: relative;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 12px;
+      top: 6px;
+      bottom: 6px;
+      width: 2px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-left: 34px;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 4px;
+      top: 18px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(77, 208, 255, 0.16);
+    }
+
+    .timeline-card {
+      position: relative;
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 100%;
+    }
+
+    .project-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .project-card p {
+      margin: 0;
+      line-height: 1.7;
+      color: var(--muted);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 9px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    }
+
+    .btn-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid var(--border);
+    }
+
+    .skill-row { margin-bottom: 14px; }
+    .skill-row .label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .bar {
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .bar > span {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      border-radius: inherit;
+      transition: width 1.2s ease;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .two-col,
+      .three-col,
+      .projects-grid,
+      .social-grid { grid-template-columns: 1fr; }
+      section { padding: 24px; }
+      header { padding: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-intro {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+      }
+
+      .profile-wrap {
+        width: 120px;
+        height: 120px;
+      }
+      body { padding: 12px; }
+      header, section { padding: 20px; }
+      .topbar { align-items: flex-start; }
+      .topbar nav { width: 100%; }
+      .card-actions { flex-direction: column; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="topbar">
+        <nav>
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#projects">Projects</a>
+          <a href="#skills">Skills</a>
+        </nav>
+        <button class="theme-btn" id="themeToggle">🌙 Toggle Theme</button>
+      </div>
+
+      <div class="hero">
+        <div>
+          <div class="hero-intro">
+            <div class="profile-wrap">
+              <img class="profile-photo" src="511332062_745852931311646_2582766361938818016_n.jpg" alt="Sanket Waghmare" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22 viewBox=%220 0 120 120%22%3E%3Crect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%2307111f%22/%3E%3Ccircle cx=%2260%22 cy=%2248%22 r=%2224%22 fill=%22%234dd0ff%22/%3E%3Ccircle cx=%2260%22 cy=%2298%22 r=%2238%22 fill=%22%238b5cf6%22/%3E%3C/svg%3E';">
+            </div>
+            <div>
+              <p class="highlight">Front End Developer • HTML • CSS • JavaScript</p>
+              <h1>Hi, I’m <span class="typed" id="typedText" data-text="Sanket Waghmare"></span></h1>
+            </div>
+          </div>
+          <p>Frontend Developer (Fresher) with knowledge of HTML, CSS, and JavaScript. I enjoy creating responsive, interactive web applications and solving problems through clean, maintainable code.</p>
+          <div class="pill-row">
+            <span class="pill">HTML5</span>
+            <span class="pill">CSS3</span>
+            <span class="pill">JavaScript (ES6+)</span>
+            <span class="pill">Tailwind CSS</span>
+          </div>
+        </div>
+        <div class="mini-card reveal">
+          <div class="clock" id="clock">--:--:--</div>
+          <div id="greeting">Hello there</div>
+          <p class="muted">Latur, Maharashtra • +91-7498037217 • sanketwaghmare614@gmail.com</p>
+        </div>
+      </div>
+    </header>
+
+    <section id="social" class="reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Connect</p>
+          <h2>LinkedIn & GitHub</h2>
+        </div>
+      </div>
+      <div class="social-grid">
+        <a class="social-card linkedin" href="https://www.linkedin.com/in/sanket-waghmare-a88a62353/" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M6.94 8.5A1.56 1.56 0 1 0 6.94 5.38a1.56 1.56 0 0 0 0 3.12ZM5.5 9.5h2.88V18H5.5zM10.2 9.5h2.76v1.16h.04c.38-.72 1.32-1.48 2.72-1.48 2.91 0 3.45 1.91 3.45 4.4V18H16.2v-7.5h-2.76v.98h-.04c-.4-.76-1.3-1.56-2.68-1.56-2.8 0-3.52 1.84-3.52 4.24V18H10.2z"/>
+            </svg>
+          </span>
+          <span>
+            <strong>LinkedIn</strong>
+            <p class="muted">Explore my professional profile and career journey.</p>
+          </span>
+        </a>
+
+        <a class="social-card github" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">
+          <span class="social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+              <path d="M12 .5A12 12 0 0 0 0 12.7a12.3 12.3 0 0 0 8.21 11.7c.6.11.82-.26.82-.58v-2.04c-3.34.73-4.04-1.44-4.04-1.44-.54-1.38-1.32-1.75-1.32-1.75-1.08-.74.08-.73.08-.73 1.2.09 1.83 1.24 1.83 1.24 1.06 1.82 2.78 1.3 3.46.99.11-.77.42-1.3.76-1.6-2.66-.3-5.46-1.33-5.46-5.93 0-1.31.47-2.38 1.23-3.22-.12-.3-.53-1.52.12-3.17 0 0 1-.32 3.3 1.23a11.4 11.4 0 0 1 6 0c2.3-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.17.77.84 1.23 1.91 1.23 3.22 0 4.61-2.8 5.62-5.47 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.22.69.83.58A12.3 12.3 0 0 0 24 12.7 12 12 0 0 0 12 .5Z"/>
+            </svg>
+          </span>
+          <span>
+            <strong>GitHub</strong>
+            <p class="muted">View repositories and coding projects in progress.</p>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <section id="about" class="reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Overview</p>
+          <h2>Profile Summary</h2>
+        </div>
+      </div>
+      <div class="grid two-col">
+        <div class="card">
+          <p>Quick learner with strong problem-solving skills, seeking an opportunity to start a career in frontend development.</p>
+        </div>
+        <div class="card">
+          <p>Focused on building responsive user interfaces and interactive web experiences that work smoothly across desktop, tablet, and mobile devices.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Academic Journey</p>
+          <h2>Education</h2>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <h3>Bachelor of Computer Science (BCS)</h3>
+            <p class="muted">COCSIT, Latur • SGPA: 9 • March 2026</p>
+            <div class="tag-list">
+              <span class="tag">Web Development</span>
+              <span class="tag">Programming</span>
+              <span class="tag">Problem Solving</span>
+            </div>
+          </div>
+        </div>
+        <div class="timeline-item">
+          <span class="timeline-dot"></span>
+          <div class="timeline-card">
+            <h3>Focused Learning Path</h3>
+            <p class="muted">HTML, CSS, JavaScript, Responsive UI, and modern frontend techniques.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Selected Work</p>
+          <h2>Projects</h2>
+        </div>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>Quiz App</h3>
+          <p>A responsive online quiz platform with authentication, real-time dashboard, timer, navigation, result analysis, attempted and unattempted tracking, and score display.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Weather App</h3>
+          <p>A beautiful weather application that lets users search any city and view real-time weather data through a Weather API.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Weather API</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Strive – Professional Corporate Website Template</h3>
+          <p>A polished and responsive corporate website template featuring Home, About, Services, Portfolio, Contact, and a clean business-oriented layout.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>School Website</h3>
+          <p>A fully responsive school website developed in Marathi with dedicated sections for Home, About School, Courses, Teachers, Gallery, and Contact.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Mobile Store Management System</h3>
+          <p>A complete web-based system for shopkeepers with secure login, billing, inventory management, customer handling, invoice generation, and sales reports.</p>
+          <div class="tag-list">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-secondary" href="https://github.com/San-waghmare" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+            <a class="btn btn-primary" href="https://example.com" target="_blank" rel="noopener noreferrer">Live Demo</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="reveal">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Strengths</p>
+          <h2>Core Skills</h2>
+        </div>
+      </div>
+      <div class="grid two-col">
+        <div class="card">
+          <div class="skill-row">
+            <div class="label"><span>HTML5</span><span>90%</span></div>
+            <div class="bar"><span data-width="90"></span></div>
+          </div>
+          <div class="skill-row">
+            <div class="label"><span>CSS3 / Tailwind CSS</span><span>85%</span></div>
+            <div class="bar"><span data-width="85"></span></div>
+          </div>
+          <div class="skill-row">
+            <div class="label"><span>JavaScript (ES6+)</span><span>80%</span></div>
+            <div class="bar"><span data-width="80"></span></div>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Tools & Certifications</h3>
+          <p class="muted">Git • GitHub • Responsive UI Development</p>
+          <p class="muted">Certified HTML, CSS & JavaScript • Certified in C Programming</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.body.classList.toggle('light');
+      themeToggle.textContent = document.body.classList.contains('light') ? '🌙 Toggle Theme' : '☀️ Toggle Theme';
+    });
+
+    const typedText = document.getElementById('typedText');
+    const text = typedText.dataset.text;
+    let index = 0;
+
+    function typeLoop() {
+      typedText.textContent = text.slice(0, index);
+      index++;
+      if (index <= text.length) {
+        setTimeout(typeLoop, 120);
+      }
+    }
+
+    typeLoop();
+
+    function updateClock() {
+      const now = new Date();
+      const clock = document.getElementById('clock');
+      const hour = now.getHours();
+      const greeting = document.getElementById('greeting');
+
+      clock.textContent = now.toLocaleTimeString();
+      greeting.textContent = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+    }
+
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((item) => observer.observe(item));
+
+    const skillBars = document.querySelectorAll('.bar > span');
+    skillBars.forEach((bar, idx) => {
+      setTimeout(() => {
+        bar.style.width = bar.getAttribute('data-width') + '%';
+      }, 250 + idx * 180);
+    });
+  </script>
+</body>
+</html>
